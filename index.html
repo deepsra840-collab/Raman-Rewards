@@ -70,7 +70,16 @@ button{width:100%;padding:13px;margin-top:12px;border:0;border-radius:10px;backg
 <label>ग्राहक का मोबाइल नंबर / नाम</label>
 <input id="searchCustomer" placeholder="मोबाइल नंबर या नाम लिखें">
 <div id="customerList" class="note">ग्राहक रिकॉर्ड लोड हो रहे हैं…</div>
+<h2>बिल एंट्री (टेस्ट)</h2>
+<label>ग्राहक का मोबाइल नंबर</label>
+<input id="billMobile" placeholder="ग्राहक का मोबाइल नंबर">
+<label>बिल की राशि (₹)</label>
+<input id="billAmount" type="number" min="0" placeholder="जैसे 500">
+<p class="note">मिलने वाले पॉइंट:</p>
+<div class="balance"><span id="previewPoints">0</span> पॉइंट</div>
+<p class="warning">यह केवल कैलकुलेशन टेस्ट है। पॉइंट खाते में जमा नहीं होंगे।</p>
 </section>
+
 
 <section class="card hidden" id="account">
 <p class="small" id="accountInfo"></p>
@@ -208,6 +217,11 @@ alert("डेटा नहीं खुला। Error: "+e.message);
 });
 
 el("logout").onclick=()=>signOut(auth);
+  el("billAmount").addEventListener("input",()=>{
+const amount=Number(el("billAmount").value);
+el("previewPoints").textContent=
+amount>0?Math.floor(amount/100):0;
+});
 </script>
 </body>
 </html>
