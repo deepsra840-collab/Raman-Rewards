@@ -156,7 +156,15 @@ el("customerList").innerHTML=filtered.map(x=>
 }
 
 el("searchCustomer").addEventListener("input",e=>renderCustomers(e.target.value));
-
+el("billMobile").addEventListener("input",()=>{
+const entered=el("billMobile").value.replace(/\D/g,"").slice(-10);
+const found=entered.length===10?customerRows.find(c=>
+String(c.mobile||"").replace(/\D/g,"").slice(-10)===entered
+):null;
+el("billCustomerName").textContent=found
+?"ग्राहक: "+found.name
+:entered.length===10?"ग्राहक नहीं मिला।":"10 अंकों का मोबाइल नंबर लिखें।";
+});
 el("registerBtn").onclick=async()=>{
 const u=auth.currentUser;
 const name=el("regName").value.trim();
